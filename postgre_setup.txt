@@ -1,0 +1,26 @@
+docker run -d \
+  --name airflow_postgres \
+  -e POSTGRES_USER=bbda_team_3 \
+  -e POSTGRES_PASSWORD=bbda_team_3_pass \
+  -e POSTGRES_DB=seismic_db \
+  -p 5432:5432 \
+  -v postgres_data:/var/lib/postgresql/data \
+  postgres:15
+  
+  
+  
+docker run -d \
+  --name pgadmin \
+  -p 8081:80 \
+  -e PGADMIN_DEFAULT_EMAIL=admin@admin.com \
+  -e PGADMIN_DEFAULT_PASSWORD=admin \
+  -v pgadmin_data:/var/lib/pgadmin \
+  dpage/pgadmin4
+  
+  
+docker run -d -p 3000:3000 --name metabase metabase/metabase
+username: giorgos_vasi@hotmail.com
+pass: bbda_team_3_pass
+
+docker exec -it airflow_postgres psql -U bbda_team_3 -d seismic_db
+
